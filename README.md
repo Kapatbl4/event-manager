@@ -61,17 +61,11 @@ mvn -pl event-notificator clean spring-boot:run
 После запуска event-manager документация доступна по адресу:
 👉 http://localhost:8080/swagger-ui/index.html
 
-[//]: # (### 🧪 Тестирование)
-
-[//]: # ()
-[//]: # (&#40;Этот раздел пока пустой, заполним позже, когда добавим тесты&#41;)
-
-[//]: # ()
-[//]: # (```bash)
-
-[//]: # (mvn test)
-
-[//]: # (```)
+## 🧪 Тестирование
+В проекте написаны юнит-тесты для сервисного слоя (`EventService`, `EventLocationService`) с использованием JUnit 5 и Mockito.
+```bash
+mvn test
+```
 
 ### 📌 Принятые решения (Trade-offs)
 

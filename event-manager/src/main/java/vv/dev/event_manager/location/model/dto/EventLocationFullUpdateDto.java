@@ -24,6 +24,10 @@ public class EventLocationFullUpdateDto {
         this.description = description;
     }
 
+    public EventLocationFullUpdateDto() {
+
+    }
+
     public String getName() {
         return name;
     }

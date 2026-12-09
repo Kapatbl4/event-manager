@@ -2,6 +2,8 @@ package vv.dev.event_manager.location;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
@@ -20,6 +22,8 @@ import java.util.Optional;
 
 @Service
 public class EventLocationService {
+
+    private static final Logger log = LoggerFactory.getLogger(EventLocationService.class);
 
     private final EventLocationRepository eventLocationRepository;
     private final EventLocationMapper eventLocationMapper;
@@ -53,6 +57,10 @@ public class EventLocationService {
             key = "'all_' + #pageable.pageNumber + '_' + #pageable.pageSize"
     )
     public PageDto<EventLocation> findAll(Pageable pageable) {
+
+        log.debug("Cache miss for locations list (page: {}, size: {}). Fetching from DB.",
+                pageable.getPageNumber(), pageable.getPageSize());
+
         Page<EventLocation> page = eventLocationRepository
                 .findAll(pageable)
                 .map(eventLocationMapper::fromEntityToDomain);
@@ -70,6 +78,9 @@ public class EventLocationService {
             key = "#locationId"
     )
     public EventLocation findById(Long locationId) {
+
+        log.debug("Cache miss for location with id: {}. Fetching from DB.", locationId);
+
         Optional<EventLocationEntity> entity = eventLocationRepository.findById(locationId);
         if (entity.isEmpty()) {
             throw new EntityNotFoundException("Entity not found");
@@ -84,6 +95,9 @@ public class EventLocationService {
     })
     @Transactional
     public void deleteById(Long locationId) {
+
+        log.info("Attempting to delete location with id: {}", locationId);
+
         if (!eventLocationRepository.existsById(locationId)) {
             throw new EntityNotFoundException("Entity not found");
         }
@@ -99,6 +113,9 @@ public class EventLocationService {
             Long locationId,
             @Valid EventLocationFullUpdateDto eventLocationFullUpdateDto
     ) {
+
+        log.info("Attempting to update location with id: {}", locationId);
+
         Optional<EventLocationEntity> foundEntity = eventLocationRepository.findById(locationId);
         if (foundEntity.isEmpty()) {
             throw new EntityNotFoundException("Entity not found");
