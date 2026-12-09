@@ -21,7 +21,7 @@ jobs:
           cache: maven
 
       - name: Build and run tests
-        run: mvn -B clean package
+        run: mvn -B clean package -Dmaven.wagon.http.retryHandler.count=3
 
       - name: Build Docker Image (event-manager)
         run: docker build -t event-manager:latest -f event-manager/Dockerfile .
