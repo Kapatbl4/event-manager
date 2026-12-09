@@ -144,7 +144,7 @@ public class EventService {
             key = "#eventId"
     )
     public Event getEventById(Long eventId) {
-        log.info("NOT CACHE (getEventById)");
+        log.debug("Cache miss for event with id: {}. Fetching from database.", eventId);
         var event = eventRepository.findById(eventId);
         if (event.isEmpty()) {
             throw new EntityNotFoundException("Event not found");

@@ -39,6 +39,9 @@ public class EventUpdateDto {
         this.locationId = locationId;
     }
 
+    public EventUpdateDto() {
+    }
+
     public String getName() {
         return name;
     }
