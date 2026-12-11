@@ -1,5 +1,7 @@
 # Event Manager Platform
 
+[![Java CI with Maven](https://github.com/Kapatbl4/event-manager/actions/workflows/maven.yml/badge.svg)](https://github.com/Kapatbl4/event-manager/actions/workflows/maven.yml)
+
 Микросервисное приложение для управления мероприятиями (событиями), локациями и регистрациями пользователей.
 
 ## 🚀 Технологический стек
