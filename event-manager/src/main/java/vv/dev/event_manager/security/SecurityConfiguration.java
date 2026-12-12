@@ -16,7 +16,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import vv.dev.event_manager.security.jwt.JwtFilter;
+import vv.dev.event_manager.security.rate_limiter.RateLimitingFilter;
 
 @Configuration
 @EnableMethodSecurity
@@ -33,6 +35,9 @@ public class SecurityConfiguration {
 
     @Autowired
     private JwtFilter jwtFilter;
+
+    @Autowired
+    private RateLimitingFilter rateLimitingFilter;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
@@ -68,6 +73,7 @@ public class SecurityConfiguration {
                         exception
                                 .authenticationEntryPoint(customAuthenticationEntryPoint)
                                 .accessDeniedHandler(customAccessDeniedHandler))
+                .addFilterBefore(rateLimitingFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(jwtFilter, AnonymousAuthenticationFilter.class)
                 .build();
     }
