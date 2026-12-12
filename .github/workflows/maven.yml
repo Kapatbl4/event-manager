@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - uses: actions/checkout@v4.2.2
@@ -23,8 +26,25 @@ jobs:
       - name: Build and run tests
         run: mvn -B clean package -Dmaven.wagon.http.retryHandler.count=3
 
-      - name: Build Docker Image (event-manager)
-        run: docker build -t event-manager:latest -f event-manager/Dockerfile .
+      - name: Log in to Github Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build Docker Image (event-notificator)
-        run: docker build -t event-notificator:latest -f event-notificator/Dockerfile .
+      - name: Build and push event-manager
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: event-manager/Dockerfile
+          push: true
+          tags: ghcr.io/kapatbl4/event-manager:latest
+
+      - name: Build and push event-notificator
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: event-notificator/Dockerfile
+          push: true
+          tags: ghcr.io/kapatbl4/event-notificator:latest
