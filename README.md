@@ -4,6 +4,14 @@
 
 Микросервисное приложение для управления мероприятиями (событиями), локациями и регистрациями пользователей.
 
+### 🚀 CI/CD Pipeline
+
+Проект настроен на автоматическую сборку и доставку через GitHub Actions:
+1.  **CI:** При каждом пуше запускаются юнит-тесты (`mvn test`) и сборка JAR.
+2.  **CD:** После успешных тестов собираются Docker-образы и публикуются в **GitHub Container Registry (GHCR)**.
+    *   `ghcr.io/kapatbl4/event-manager:latest`
+    *   `ghcr.io/kapatbl4/event-notificator:latest`
+
 ## 🚀 Технологический стек
 *   **Java 21**, Spring Boot 4.0.3
 *   **PostgreSQL** (основная БД)
@@ -12,6 +20,7 @@
 *   **Spring Security + JWT** (аутентификация и авторизация)
 *   **Docker / Docker Compose** (локальная инфраструктура)
 *   **MapStruct** (маппинг DTO)
+*   **Spring Boot Actuator + Micrometer** (мониторинг и метрики)
 
 ## 🏗 Архитектура
 Проект представляет собой мультимодульный Maven-проект и состоит из трёх частей:
@@ -49,6 +58,13 @@ docker compose \
 | **PostgreSQL (notificator)** | `5433` | БД для event-notificator |
 | **Kafka** | `9092` | Брокер сообщений |
 | **Redis** | `6389` | Кэш и счетчики |
+
+### 📊 Мониторинг (Actuator)
+
+Сервис предоставляет эндпоинты для мониторинга состояния (Health Check) и сбора метрик:
+
+*   **Health Check:** `GET http://localhost:8080/actuator/health` — проверка статуса БД, Redis и диска.
+*   **Метрики (Prometheus):** `GET http://localhost:8080/actuator/prometheus` — формат для интеграции с Prometheus/Grafana.
 
 ### 2. Запуск сервисов
 
